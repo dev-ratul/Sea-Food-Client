@@ -1,5 +1,5 @@
 "use client";
-
+import {  signIn } from "next-auth/react"
 import React, { useState } from "react";
 import { Menu, X } from "lucide-react";
 
@@ -25,12 +25,12 @@ export default function Navbar() {
 
           {/* CTA Button */}
           <div className="hidden md:block">
-            <a
-              href="#"
+            <button
+              onClick={()=>signIn()}
               className="px-4 py-2 bg-teal-500 text-white rounded-full shadow hover:bg-teal-600 transition"
             >
               Login
-            </a>
+            </button>
           </div>
 
           {/* Mobile Menu Button */}
