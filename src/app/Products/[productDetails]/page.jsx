@@ -61,12 +61,7 @@ export default function ProductDetails({ params }) {
             </ul>
           </div>
 
-          {/* Action Button */}
-          <div className="mt-6 flex justify-end">
-            <button className="px-6 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg shadow-md transition">
-              Add to Cart
-            </button>
-          </div>
+          
         </div>
       </div>
     </div>

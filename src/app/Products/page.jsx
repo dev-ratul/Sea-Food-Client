@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import axios from "axios";
+import Loading from "../conponents/Loading";
+import Link from "next/link";
 
 export default function Products() {
   const [products, setProducts] = useState([]);
@@ -18,8 +20,12 @@ export default function Products() {
     fetchProducts();
   }, []);
 
+  if (!products) {
+    return <Loading></Loading>;
+  }
+
   return (
-    <div className="max-w-7xl mx-auto px-4 py-10">
+    <div className="max-w-7xl mx-auto px-4 py-10 h-screen">
       <h1 className="text-4xl font-bold text-center text-teal-600 mb-10">
         Our Seafood Menu 🐟🍤
       </h1>
@@ -39,21 +45,18 @@ export default function Products() {
 
             {/* Product Info */}
             <div className="p-5">
-              <h2 className="text-2xl font-semibold text-gray-800">
-                {p.name}
-              </h2>
+              <h2 className="text-2xl font-semibold text-gray-800">{p.name}</h2>
               <p className="text-gray-600 text-sm my-2">{p.description}</p>
-              <p className="text-teal-600 font-bold text-lg mb-4">
-                ${p.price}
-              </p>
+              <p className="text-teal-600 font-bold text-lg mb-4">${p.price}</p>
 
               {/* Details Button */}
-              <button
+              <Link
+                href={`Products/${p._id}`}
                 className="w-full py-2 px-4 bg-teal-500 text-white rounded-lg hover:bg-teal-600 transition"
-                onClick={() => alert(`Go to details of ${p.name}`)}
+                
               >
                 View Details
-              </button>
+              </Link>
             </div>
           </div>
         ))}
