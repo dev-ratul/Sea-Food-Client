@@ -1,9 +1,9 @@
 "use client"
-import { useSession } from "next-auth/react";
+
 import React from "react";
 
 export default function Hero() {
-  const session= useSession()
+ 
   return (
     <div className="relative h-screen w-full">
       {/* Background Image */}
@@ -26,7 +26,7 @@ export default function Hero() {
           Order Now
         </button>
       </div>
-      <p>{JSON.stringify(session)}</p>
+   
     </div>
   );
 }

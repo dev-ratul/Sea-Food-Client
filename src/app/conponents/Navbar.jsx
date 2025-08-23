@@ -7,10 +7,11 @@ import Link from "next/link";
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const { data: session, status } = useSession();
+  console.log(status)
 
   return (
     <nav className="bg-white shadow-md sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4/5 mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex-shrink-0 text-2xl font-bold text-blue-600">
@@ -50,12 +51,10 @@ export default function Navbar() {
           <div className="hidden md:flex items-center space-x-4">
             {status === "loading" ? null : session ? (
               <>
-                <span className="text-gray-700 font-medium">
-                  {session.user?.name || session.user?.email}
-                </span>
+              
                 <button
                   onClick={() => signOut()}
-                  className="px-4 py-2 bg-red-500 text-white rounded-full hover:bg-red-600 transition"
+                  className="px-4 py-2 bg-red-500 cursor-pointer text-white rounded-full hover:bg-red-600 transition"
                 >
                   Logout
                 </button>
@@ -64,13 +63,13 @@ export default function Navbar() {
               <>
                 <button
                   onClick={() => signIn()}
-                  className="px-4 py-2 bg-teal-500 text-white rounded-full hover:bg-teal-600 transition"
+                  className="px-4 py-2 bg-teal-500 cursor-pointer text-white rounded-full hover:bg-teal-600 transition"
                 >
                   Login
                 </button>
                 <Link
-                  href="/auth/register"
-                  className="px-4 py-2 bg-gray-200 text-gray-700 rounded-full hover:bg-gray-300 transition"
+                  href="/register"
+                  className="px-4 py-2 cursor-pointer bg-gray-200 text-gray-700 rounded-full hover:bg-gray-300 transition"
                 >
                   Register
                 </Link>
@@ -120,7 +119,7 @@ export default function Navbar() {
             {status === "loading" ? null : session ? (
               <button
                 onClick={() => signOut()}
-                className="block w-full mt-2 px-4 py-2 bg-red-500 text-white rounded-full text-center hover:bg-red-600 transition"
+                className="block w-full cursor-pointer mt-2 px-4 py-2 bg-red-500 text-white rounded-full text-center hover:bg-red-600 transition"
               >
                 Logout
               </button>
@@ -128,13 +127,13 @@ export default function Navbar() {
               <>
                 <button
                   onClick={() => signIn()}
-                  className="block w-full mt-2 px-4 py-2 bg-teal-500 text-white rounded-full text-center hover:bg-teal-600 transition"
+                  className="block w-full cursor-pointer mt-2 px-4 py-2 bg-teal-500 text-white rounded-full text-center hover:bg-teal-600 transition"
                 >
                   Login
                 </button>
                 <Link
                   href="/auth/register"
-                  className="block w-full mt-2 px-4 py-2 bg-gray-200 text-gray-700 rounded-full text-center hover:bg-gray-300 transition"
+                  className="block w-full cursor-pointer mt-2 px-4 py-2 bg-gray-200 text-gray-700 rounded-full text-center hover:bg-gray-300 transition"
                 >
                   Register
                 </Link>

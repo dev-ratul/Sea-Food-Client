@@ -7,14 +7,14 @@ import {  authOptions } from "./api/auth/[...nextauth]/route";
 
 
 export default async function Home() {
-  const sessionOption= await getServerSession(authOptions)
+  // const sessionOption= await getServerSession(authOptions)
   return (
     <div>
 
       <Hero></Hero>
       <HomeProoductsSec></HomeProoductsSec>
 
-      {JSON.stringify(sessionOption)}
+
 
     </div>
   );
