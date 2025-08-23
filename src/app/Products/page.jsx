@@ -11,7 +11,7 @@ export default function Products() {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/products");
+        const res = await axios.get("https://sea-food-server.vercel.app/products");
         setProducts(res.data);
       } catch (error) {
         console.error("Error fetching products:", error);
@@ -25,7 +25,7 @@ export default function Products() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-10 h-screen">
+    <div className="max-w-4/5 mx-auto px-4 py-10 h-screen">
       <h1 className="text-4xl font-bold text-center text-teal-600 mb-10">
         Our Seafood Menu 🐟🍤
       </h1>

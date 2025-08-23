@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./conponents/Navbar"; // client component
 import Footer from "./conponents/Footer"; // client component যদি state/hooks থাকে
+import NextAuthSessionProvider from "./providers/NextAuthSessionProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,6 +22,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
+      <NextAuthSessionProvider>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         {/* Navbar কে client component হিসেবে রেন্ডার করবে */}
         <Navbar />
@@ -28,6 +30,7 @@ export default function RootLayout({ children }) {
         {/* Footer যদি client state use করে → client component mark করবে */}
         <Footer />
       </body>
+      </NextAuthSessionProvider>
     </html>
   );
 }

@@ -14,7 +14,7 @@ export default function ProductDetails({ params }) {
 
   useEffect(() => {
     if (id) {
-      axios.get(`http://localhost:5000/products/${id}`)
+      axios.get(`https://sea-food-server.vercel.app/products/${id}`)
         .then(res => {
           setProduct(res.data)
           setLoading(false)

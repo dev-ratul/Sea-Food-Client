@@ -3,7 +3,7 @@ import React from "react";
 export default function Footer() {
   return (
     <footer className="bg-teal-500 text-white">
-      <div className="max-w-7xl mx-auto px-4 py-10 md:flex md:justify-between md:items-start">
+      <div className="max-w-4/5 mx-auto px-4 py-10 md:flex md:justify-between md:items-start">
         
         {/* About Section */}
         <div className="mb-6 md:mb-0">

@@ -10,7 +10,7 @@ export default function HomeProoductsSec() {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/home-products");
+        const res = await axios.get("https://sea-food-server.vercel.app/home-products");
         setProducts(res.data);
         console.log(res.data)
       } catch (error) {
@@ -31,7 +31,7 @@ export default function HomeProoductsSec() {
       </h2>
 
       {/* Card Grid */}
-      <div className="grid max-w-4/5 mx-auto grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 px-4 md:px-12">
+      <div className="grid max-w-4/5 pb-10 mx-auto grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 px-4 md:px-12">
         {products.map((product) => (
           <div 
             key={product._id} 

@@ -25,7 +25,7 @@ const handleSubmit = async (e) => {
     };
 
     try {
-        const res = await axios.post('http://localhost:5000/addProduct', newProduct);
+        const res = await axios.post('https://sea-food-server.vercel.app/addProduct', newProduct);
         console.log('Product added successfully:', res.data);
 
         // ফর্ম রিসেট
